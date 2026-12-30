@@ -490,6 +490,15 @@ The `title` field in both the site.config and the front-matter configuration sup
 | :num | number of the current page | Page with `title: "Index"` and paginate config `title: ":title (page :num)"` the second page becomes `<title>Index (page 2)</title>` |
 | :max | total number of pages | Page with paginate config `title: ":num of :max"` the third page of 10 will become `<title>3 of 10</title>"` |
 
+If you want to keep the original page title on all paginated pages, simply set `title` to `false` like so
+
+``` yml
+pagination:
+  title: false
+```
+
+If the original page has no title, the gem leaves it unset so that another plugin can provide one.
+
 ## Reading pagination meta information
 Each pagination page defines an information structure `pagination_info` that is available to the liquid templates. This structure contains meta information for the pagination process, such as current pagination page and the total number of paginated pages.
 

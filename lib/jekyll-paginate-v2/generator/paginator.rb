@@ -92,13 +92,18 @@ module Jekyll
     # Small utility class that handles individual pagination trails 
     # and makes them easier to work with in Liquid
     class PageTrail
-      attr_reader :num, :path, :title
+      attr_reader :num, :path
 
-      def initialize( num, path, title )
+      def initialize( num, path, title = nil, &title_provider )
         @num = num
         @path = path
         @title = title
+        @title_provider = title_provider
       end #func initialize
+
+      def title
+        @title_provider ? @title_provider.call : @title
+      end
 
       def to_liquid
         {
